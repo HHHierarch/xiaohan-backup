@@ -1,0 +1,8 @@
+name: "iphone_notification_bookkeeping"
+title: "iPhone Notification Bookkeeping"
+description: "Build and run automatic personal bookkeeping from iPhone Shortcuts forwarding bank SMS, Alipay and WeChat payment notifications to a dedicated mailbox, then parse, deduplicate and report the ledger."
+category: "Finance"
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
