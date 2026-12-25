@@ -54,6 +54,21 @@ EVENTS = [
      "body": "基金申购确认失败消息通知 你于2026-12-21买入10.00元甲指数(QDII)A基金确认失败，资金将在1个工作日内退回你的余额宝账户"},
     {"received_at": "2026-12-23T14:07:00+08:00", "subject": "[记账] alipay",
      "body": "基金申购失败退款10.00元已退回余额宝账户"},
+    # Generic Alipay reminder + bank SMS naming a pharma seller -> one
+    # medical expense, not two and not 其他.
+    {"received_at": "2026-12-23T16:35:15+08:00", "subject": "[记账] alipay",
+     "body": "交易提醒\n你有一笔68.78元的支出，点此查看详情。"},
+    {"received_at": "2026-12-23T16:35:15+08:00", "subject": "[记账] sms",
+     "body": "【招商银行】您账户1234于12月23日16:35在支付宝-衡水佳梦医药销售有限公司快捷支付68.78元，余额4,921.22"},
+    # Taillight purchase: generic reminder + SMS payee 万年春 -> shopping.
+    {"received_at": "2026-12-23T16:46:56+08:00", "subject": "[记账] alipay",
+     "body": "交易提醒\n你有一笔596.00元的支出，点击领取10个支付宝积分。"},
+    {"received_at": "2026-12-23T16:46:56+08:00", "subject": "[记账] sms",
+     "body": "【招商银行】您账户1234于12月23日16:46在支付宝-万年春快捷支付596.00元，余额4,325.22"},
+    # Alipay-only notice naming the merchant before 有一笔: merchant is
+    # 拼多多平台商户, not the amount phrase after it.
+    {"received_at": "2026-12-23T16:26:19+08:00", "subject": "[记账] alipay",
+     "body": "交易提醒\n你在拼多多平台商户有一笔5.94元的免密/自动扣款支付，点击领取10个支付宝积分。"},
 ]
 
 
@@ -63,12 +78,16 @@ def main():
         src = tmp / "events.jsonl"
         src.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in EVENTS), encoding="utf-8")
         result = run(src, tmp / "out", now=datetime(2026, 12, 23, 15, 0, tzinfo=TZ))
-        assert result["ledger"] == 6, result
-        assert result["duplicates"] == 5, result
+        assert result["ledger"] == 9, result
+        assert result["duplicates"] == 7, result
         assert result["rejected"] == 6, result
         today = result["summary"]["today"]
-        assert today["expense"] == 44.50 and today["income"] == 12000.00, today
+        assert today["expense"] == 715.22 and today["income"] == 12000.00, today
         assert result["summary"]["month_by_category"]["餐饮"] == 28.50
+        assert result["summary"]["month_by_category"]["医疗"] == 68.78
+        assert result["summary"]["month_by_category"]["购物"] == 601.94
+        merchants = {r["merchant"] for r in result["summary"]["recent"]}
+        assert "拼多多平台商户" in merchants, merchants
         assert (tmp / "out" / "dashboard.html").exists()
     print("all tests passed")
 

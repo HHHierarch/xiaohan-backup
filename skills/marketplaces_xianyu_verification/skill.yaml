@@ -1,0 +1,11 @@
+name: "marketplaces_xianyu_verification"
+title: "Xianyu Listing Verification and Login Watches"
+description: "Verify Xianyu (goofish.com) listings against bait pricing and variant traps and run login-dependent searches and watches without repeated prompting."
+category: "Shopping"
+include_in_prompt: false
+amends:
+  skill: marketplaces
+  reviewed_revision: 3f7eed1523841f50daa41dc9eff72675157224179f5d7327a48501b0240be12b
+skill_improvement:
+  managed: true
+  status: active

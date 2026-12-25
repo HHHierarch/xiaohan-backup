@@ -40,13 +40,15 @@
 
 - Avoid picking up balance, limit or points figures as the transaction amount. Anchor the amount to the payment wording in the message.
 
-- Reject verification codes, failed or pending payments, bill reminders, limit notices, marketing and messages with no amount. Keep rejected items in a separate audit record with the reason, outside the ledger totals.
+- Reject verification codes, failed or pending payments, bill reminders, limit notices, marketing and messages with no amount. Keep rejected items in a separate audit record with the reason, outside the ledger totals. Treat investment subscriptions under the investment rule below instead of rejecting them for being pending or failed.
 
 - Merge the same transaction reported by two channels, such as a payment app notification and the bank message for a card payment. Match on amount and direction with original transaction times within about ten minutes of each other, and keep the record with the merchant name.
 
 - Make syncing idempotent by remembering which mailbox messages have already been processed. Running sync twice in a row must add nothing the second time.
 
 - Record transfers between the user's own accounts, including wallet withdrawals to their own bank card, as transfers. Keep them out of both income and spending totals.
+
+- Record fund and other investment purchases, including recurring investment plan subscriptions, as investment transfers rather than spending, and record redemptions and refunds of failed subscriptions as investment transfers in rather than income. Collapse the reminder, app notification and bank message for one subscription into a single entry, track it as pending with its expected confirmation date, and when confirmation fails keep the transfer out and add the refund as a transfer in so the pair nets to zero.
 
 - Mark any transaction entered by hand from a screenshot or statement as a manual entry. A delayed forward of the same transaction must then merge into it instead of counting twice.
 
@@ -68,7 +70,7 @@
 
 - State the period each report covers and whether it shows the previous day, week or month. Keep the user's chosen report times and timezone as they set them.
 
-- Show income, spending, net and transaction count, plus category totals and recent transactions. Include the data quality counts for merged duplicates, rejected non-transactions and items still awaiting confirmation.
+- Show income, spending, their net and transaction count, plus category totals and recent transactions. Show investment transfers as their own net figure and name subscriptions still awaiting confirmation. Include the data quality counts for merged duplicates, rejected non-transactions and transactions whose category still needs the user's confirmation.
 
 - Name any channel that has not yet been verified by a real transaction, and do not present the ledger as complete while a channel is untested.
 
