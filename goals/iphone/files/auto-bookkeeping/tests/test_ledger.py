@@ -33,6 +33,9 @@ EVENTS = [
      "body": "【招商银行】您的信用卡账单已出，应还金额3,210.00元，还款日1月5日。"},
     {"received_at": "2026-12-23T13:00:00+08:00", "subject": "[记账] wechat",
      "body": "你有一笔消费，点击查看详情。"},
+    # Credit-limit marketing ("可调至…回#99申领"): not a ¥56,000 expense.
+    {"received_at": "2026-12-23T13:30:00+08:00", "subject": "[记账] sms",
+     "body": "【招商银行】个人信用卡固定额度可调至56000元，如同意请于26年12月28日21点前回#99申领，以实际测评为准。拒收回#QG"},
     # Two same-amount fund purchases in one minute, each with a generic
     # reminder, plus one bank SMS: two transfers, not one and not five.
     {"received_at": "2026-12-23T14:00:01+08:00", "subject": "[记账] alipay",
@@ -80,7 +83,7 @@ def main():
         result = run(src, tmp / "out", now=datetime(2026, 12, 23, 15, 0, tzinfo=TZ))
         assert result["ledger"] == 9, result
         assert result["duplicates"] == 7, result
-        assert result["rejected"] == 6, result
+        assert result["rejected"] == 7, result
         today = result["summary"]["today"]
         assert today["expense"] == 715.22 and today["income"] == 12000.00, today
         assert result["summary"]["month_by_category"]["餐饮"] == 28.50

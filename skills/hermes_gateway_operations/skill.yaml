@@ -1,0 +1,8 @@
+name: "hermes_gateway_operations"
+title: "Hermes Agent Gateway Operations"
+description: "Install, configure, diagnose and keep alive a Hermes Agent messaging gateway on the Muse VM, where there is no user systemd and background processes get reaped."
+category: "Work and knowledge"
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active

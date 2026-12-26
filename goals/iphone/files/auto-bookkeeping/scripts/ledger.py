@@ -26,7 +26,7 @@ REJECT_PATTERNS = [
     (r"支付失败|付款失败|交易失败|扣款失败|余额不足", "failed_payment"),
     (r"待付款|待支付|未支付|请.*完成支付", "pending_payment"),
     (r"账单.*(已出|生成)|还款日|最低还款|应还金额", "bill_notice_not_transaction"),
-    (r"额度.*(提升|调整)|可用额度为|授信", "credit_limit_notice"),
+    (r"额度.*(提升|调整|可调|调至|上调|下调)|可用额度为|授信|回#\d+申领", "credit_limit_notice"),
     (r"营销|优惠券|立减金|抽奖|红包雨", "marketing"),
     (r"登录|异地|安全提醒|风险提示", "security_notice"),
     # Fund share confirmation confirms an earlier purchase; no cash moves now.
